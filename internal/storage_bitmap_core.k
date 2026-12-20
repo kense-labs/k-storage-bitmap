@@ -1,4 +1,4 @@
-namespace core;
+namespace storage_bitmap_core;
 
 import std;
 

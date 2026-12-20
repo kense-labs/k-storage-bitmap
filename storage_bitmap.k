@@ -1,7 +1,7 @@
 namespace storage_bitmap;
 
 import std;
-import .internal.core;
+import .internal.storage_bitmap_core;
 
 struct BitmapMatch {
     ok:           bool = false,
@@ -28,7 +28,7 @@ fn match_bitmap(a: i64, b: i64, op: i64) -> BitmapMatch {
     if op == 0 { res = a & b; }
     else if op == 1 { res = a | b; }
     else { res = a & (~b); }
-    let cnt = core::popcount32(res);
-    let fst = core::first_bit(res);
+    let cnt = storage_bitmap_core::popcount32(res);
+    let fst = storage_bitmap_core::first_bit(res);
     return BitmapMatch { ok: true, rc: 0, result_bits: res, matched_rows: cnt, first_row: fst };
 }
