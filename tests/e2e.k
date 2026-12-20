@@ -10,5 +10,12 @@ fn main() {
     let bad = storage_bitmap::match_bitmap(1, 1, 9);
     assert(!bad.ok && bad.rc == 1);
     assert(storage_bitmap::bitmap_diagnostic(bad.rc) == "invalid bitmap operator or negative mask");
+    // edge coverage
+    let e_neg = storage_bitmap::match_bitmap(-1, 1, 0);
+    assert(!e_neg.ok && e_neg.rc == 1);
+    let r_or = storage_bitmap::match_bitmap(4, 1, 1);
+    assert(r_or.ok && r_or.result_bits == 5 && r_or.matched_rows == 2 && r_or.first_row == 0);
+    let r_zero = storage_bitmap::match_bitmap(4, 2, 0);
+    assert(r_zero.ok && r_zero.result_bits == 0 && r_zero.matched_rows == 0 && r_zero.first_row == -1);
     print("E2E OK");
 }
