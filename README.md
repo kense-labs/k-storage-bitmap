@@ -1,6 +1,6 @@
 # k-storage-bitmap
 
-K0672 · 位图索引 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0672 · 位图索引 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 位图索引按位逻辑计算器，支持 AND/OR/AND_NOT 组合并计算精确命中行数(popcount)与首个命中行号。
 
@@ -11,7 +11,7 @@ K0672 · 位图索引 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import storage_bitmap;`：
 
 ```sh
-k add kense-labs/k-storage-bitmap --version "^0.1.0"
+k add kense-labs/k-storage-bitmap --version "^0.1.1"
 k lock
 k audit
 ```
